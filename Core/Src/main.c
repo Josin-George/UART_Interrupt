@@ -28,27 +28,10 @@ int main(void){
 	uint16_t len_of_data = strlen(user_data);
 	HAL_UART_Transmit(&huart2,(uint8_t*)user_data,len_of_data,HAL_MAX_DELAY) ;
 
+	uint8_t recvd_data;
+	HAL_UART_Receive_IT(&huart2, &recvd_data, 1);
 
-	uint8_t rcvd_data;
-	uint8_t data_buffer[100];
-	uint8_t count = 0;
 
-	while(1)
-	{
-		HAL_UART_Receive(&huart2,&rcvd_data , 1, HAL_MAX_DELAY);
-		if(rcvd_data == '\r')
-		{
-			break;
-		}
-		else
-		{
-			data_buffer[count++]= convert_to_capital(rcvd_data);
-		}
-	}
-
-	data_buffer[count++] = '\r';
-
-	HAL_UART_Transmit(&huart2,data_buffer,count,HAL_MAX_DELAY) ;
 
 
 		while(1);
